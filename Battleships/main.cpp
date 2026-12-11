@@ -24,11 +24,15 @@ const char UNHARMED_PART_OF_BATTLESHIP = 'S';
 const char HIT = 'X';
 const char MISSED = 'O';
 
-int boardSize() {
+int getBoardSize() {
 	int size = 0;
 	cout << "Enter a number between 8-12 for game board size!" << endl;
 	cin >> size;
 
+	if (size == 0) {
+		size = DEFAULT_BOARD_SIZE;
+		return size;
+	}
 	while (size < MIN_BOARD_SIZE || size > MAX_BOARD_SIZE) {
 		cout << "Invalid size!" << endl;
 		cin >> size;
@@ -56,7 +60,7 @@ void printBoard(char board[][MAX_BOARD_SIZE], int size) {
 
 void startGame() {
 	char board[MAX_BOARD_SIZE][MAX_BOARD_SIZE];
-	int size = boardSize();
+	int size = getBoardSize();
 
 	createBoard(board, size);
 	printBoard(board,size);
