@@ -29,13 +29,13 @@ int getBoardSize() {
 	cout << "Enter a number between 8-12 for game board size!" << endl;
 	cin >> size;
 
-	if (size == 0) {
-		size = DEFAULT_BOARD_SIZE;
-		return size;
-	}
-	while (size < MIN_BOARD_SIZE || size > MAX_BOARD_SIZE) {
+
+	while (size != 0 && size < MIN_BOARD_SIZE || size > MAX_BOARD_SIZE) {
 		cout << "Invalid size!" << endl;
 		cin >> size;
+	}
+	if (size == 0) {
+		size = DEFAULT_BOARD_SIZE;
 	}
 	return size;
 }
