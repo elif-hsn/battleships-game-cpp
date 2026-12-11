@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="Battleships.vcxproj" />
+  <Project Path="Battleships.vcxproj" Id="6cca15ef-4470-4a2b-9e37-1f0eb1a0108b" />
 </Solution>
