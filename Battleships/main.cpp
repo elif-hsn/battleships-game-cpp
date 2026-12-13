@@ -41,34 +41,38 @@ int getBoardSize() {
 }
 
 void createBoard(char board[][MAX_BOARD_SIZE], int size) {
-	int colums = 0;
-	char rows = 65;
-	for (int i = 0; i < size; i++) {
-		colums++;
-		cout << colums << " ";
 
-		if (colums == size) {
-			cout << endl;
-		}
-	}
 	for (int i = 0; i < size; i++) {
 		for (int j = 0; j < size; j++) {
-			if (j == 0) {
-				board[i][j] = rows;
-
-			}
-			else {
 				board[i][j] = WATER;
-			}
 		}
-		rows++;
-
-
 	}
 }
 
 void printBoard(char board[][MAX_BOARD_SIZE], int size) {
+	char columns = 64;
+	int columnsIndex = 0;
+	int rows = 0;
+
+	cout << "   ";
 	for (int i = 0; i < size; i++) {
+		columns++;
+		columnsIndex++;
+		cout << columns << " ";
+
+		if (columnsIndex == size) {
+			cout << endl;
+		}
+	}
+	for (int i = 0; i < size; i++) {
+		rows++;
+		if (rows < 10) {
+			cout << ' ' << rows << ' ';
+		}
+		else {
+			cout << rows << ' ';
+		}
+
 		for (int j = 0; j < size; j++) {
 			cout << board[i][j] << ' ';
 		}
