@@ -37,15 +37,33 @@ int getBoardSize() {
 	if (size == 0) {
 		size = DEFAULT_BOARD_SIZE;
 	}
-	return size;
+	return size; 
 }
 
 void createBoard(char board[][MAX_BOARD_SIZE], int size) {
+	int colums = 0;
+	char rows = 65;
+	for (int i = 0; i < size; i++) {
+		colums++;
+		cout << colums << " ";
 
+		if (colums == size) {
+			cout << endl;
+		}
+	}
 	for (int i = 0; i < size; i++) {
 		for (int j = 0; j < size; j++) {
-			board[i][j] = WATER;
+			if (j == 0) {
+				board[i][j] = rows;
+
+			}
+			else {
+				board[i][j] = WATER;
+			}
 		}
+		rows++;
+
+
 	}
 }
 
