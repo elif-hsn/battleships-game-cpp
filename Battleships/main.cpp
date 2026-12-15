@@ -84,38 +84,33 @@ void printBoard(char board[MAX_BOARD_SIZE][MAX_BOARD_SIZE], int size) {
 	}
 }
 
-bool canShipBePlaced(char board[MAX_BOARD_SIZE][MAX_BOARD_SIZE], int size, int boardRow, int boardCol, int shipLength, int shipDirection) {
+bool canShipBePlaced(char board[MAX_BOARD_SIZE][MAX_BOARD_SIZE], int size, int boardRow, int boardCol, int shipLength, char shipDirection) {
 
 	if ((boardRow >= 0 && boardRow < size) && (boardCol >= 0 && boardCol < size)) {
 
-		if (shipDirection == 'H' ) {
-
-			if (boardCol + shipLength <= size) {
+		if (shipDirection == 'H' && boardCol + shipLength <= size) {
 
 				for (int k = 0; k < shipLength; k++) {
 					char currentPosition = board[boardRow][boardCol + k];
 
-					if (currentPosition != '~') {
+					if (currentPosition != WATER) {
 						return false;
 					}
 				}
 				return true;
-			}
-		
+	
 		}
-		else if (shipDirection == 'V') {
-
-			if (boardRow + shipLength <= size) {
+		else if (shipDirection == 'V' && boardRow + shipLength <= size) {
 
 				for (int k = 0; k < shipLength; k++) {
 					char currentPosition = board[boardRow + k][boardCol];
 
-					if (currentPosition != '~') {
+					if (currentPosition != WATER) {
 						return false;
 					}
 				}
 				return true;
-			}
+
 		}
 	}
 	return false;
