@@ -68,6 +68,7 @@ void printBoard(char board[MAX_BOARD_SIZE][MAX_BOARD_SIZE], int size) {
 			cout << endl;
 		}
 	}
+
 	for (int i = 0; i < size; i++) {
 		rows++;
 		if (rows < 10) {
@@ -116,15 +117,63 @@ bool canShipBePlaced(char board[MAX_BOARD_SIZE][MAX_BOARD_SIZE], int size, int b
 	return false;
 }
 
+void getTheCoordinates(bool isShipPlaced[SHIP_TYPES]) {
+	cout << endl;
+	cout << "Chose your ship to place it on the board!" << endl;
+	cout << endl;
+
+	for (int i = 0; i < SHIP_TYPES; i++) {
+		if (!isShipPlaced[i]) {
+			cout << SHIP_NAMES[i] << endl;
+		}
+	}
+
+	cout << endl;
+
+	char currentShip[MAX_SHIP_NAME_LENGTH] = "";
+	cin >> currentShip;
+
+	int shipIndex = -1;
+	for (int i = 0; i < SHIP_TYPES; i++) {
+
+		int k = 0;
+		for (; currentShip[k] != '\0' && SHIP_NAMES[i][k] != '\0' && currentShip[k] == SHIP_NAMES[i][k]; k++) {
+		}
+
+		if (currentShip[k] == '\0' && SHIP_NAMES[i][k] == '\0') {
+
+			shipIndex = i;
+			break;
+		}
+	}
+
+	int shipLength = 0;
+	if (shipIndex == -1) {
+		cout << "Invalid ship name!" << endl;
+		return;
+	}
+	if (isShipPlaced[shipIndex]) {
+		cout << "This ship is already placed!" << endl;
+		return;
+	}
+	shipLength = SHIP_LENGTHS[shipIndex];
+	isShipPlaced[shipIndex] = true;
+}
+
+
+
 void startGame() {
 	char board[MAX_BOARD_SIZE][MAX_BOARD_SIZE];
 	int size = getBoardSize();
+	bool isShipPlaced[SHIP_TYPES] = {};
 
 	createBoard(board, size);
-	printBoard(board,size);
+	printBoard(board, size);
+	getTheCoordinates(isShipPlaced);
 }
 
 int main () {
 	startGame();
+	
 	return 0;
 }
